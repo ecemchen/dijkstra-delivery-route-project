@@ -1,0 +1,104 @@
+@startuml
+skinparam classAttributeIconSize 0
+left to right direction
+
+class BasicVertexProperty {
+  +Id : uint
+  +Name : string
+}
+
+class "BasicEdgeProperty<TVertex>" as BasicEdgeProperty_TVertex {
+  +Id : uint
+  +Source : TVertex
+  +Target : TVertex
+}
+
+class "Vertex<TVertexProperty>" as Vertex_TVertexProperty {
+  +Property : TVertexProperty
+  +Vertex(name : string)
+  +ToString() : string
+}
+
+class "Edge<TVertex,TEdgeProperty>" as Edge_TVertex_TEdgeProperty {
+  +Property : TEdgeProperty
+  +Edge(source : TVertex, target : TVertex)
+  +ToString() : string
+}
+
+class "Graph<TVertexProperty,TEdgeProperty>" as Graph_TVertexProperty_TEdgeProperty {
+  -_vertices : LinkedList<Vertex<TVertexProperty>>
+  -_edges : LinkedList<Edge<Vertex<TVertexProperty>,TEdgeProperty>>
+  +Graph()
+  +AddVertex(name : string) : Vertex<TVertexProperty>
+  +RemoveVertex(name : string) : void
+  +HasVertex(name : string) : Vertex<TVertexProperty>
+  +AddEdge(source : Vertex<TVertexProperty>, target : Vertex<TVertexProperty>) : Edge<Vertex<TVertexProperty>,TEdgeProperty>
+  +RemoveEdge(source : Vertex<TVertexProperty>, target : Vertex<TVertexProperty>) : void
+  +HasEdge(source : Vertex<TVertexProperty>, target : Vertex<TVertexProperty>) : Edge<Vertex<TVertexProperty>,TEdgeProperty>
+  +GetVertices() : IEnumerable<Vertex<TVertexProperty>>
+  +GetEdges() : IEnumerable<Edge<Vertex<TVertexProperty>,TEdgeProperty>>
+}
+
+class DeliveryVertexProperty {
+  +ZoneCode : string
+}
+
+class DeliveryEdgeProperty {
+  +DistanceKm : int
+  +TrafficPenalty : int
+  +TravelCost : int
+}
+
+interface "IShortestPathAlgorithm<TVertexProperty,TEdgeProperty>" as IShortestPathAlgorithm_TVertexProperty_TEdgeProperty {
+  +ComputeShortestPaths(graph, source) : ShortestPathResult<TVertexProperty>
+}
+
+class "DijkstraShortestPathAlgorithm<TVertexProperty,TEdgeProperty>" as DijkstraShortestPathAlgorithm_TVertexProperty_TEdgeProperty {
+  +ComputeShortestPaths(graph, source) : ShortestPathResult<TVertexProperty>
+  +ReconstructPath(result, target) : IReadOnlyList<Vertex<TVertexProperty>>
+}
+
+class "ShortestPathResult<TVertexProperty>" as ShortestPathResult_TVertexProperty {
+  +Distances : IReadOnlyDictionary<Vertex<TVertexProperty>,int>
+  +Previous : IReadOnlyDictionary<Vertex<TVertexProperty>,Vertex<TVertexProperty>>
+}
+
+class RoutePlannerService {
+  -_algorithm : IShortestPathAlgorithm<DeliveryVertexProperty,DeliveryEdgeProperty>
+  +RoutePlannerService(algorithm)
+  +FindBestRoute(graph, source, destination) : DeliveryRouteResult
+}
+
+class DeliveryRouteResult {
+  +RouteNodeNames : IReadOnlyList<string>
+  +TotalCost : int
+  +IsReachable : bool
+}
+
+class DeliveryScenarioBuilder {
+  +BuildSampleGraph() : Graph<DeliveryVertexProperty,DeliveryEdgeProperty>
+}
+
+class DeliveryRouteConsoleView {
+  +PrintGraphOverview(graph) : void
+  +PrintRouteResult(result) : void
+}
+
+BasicVertexProperty <|-- DeliveryVertexProperty
+BasicEdgeProperty_TVertex <|-- DeliveryEdgeProperty
+
+Vertex_TVertexProperty --> BasicVertexProperty : uses
+Edge_TVertex_TEdgeProperty --> BasicEdgeProperty_TVertex : uses
+Graph_TVertexProperty_TEdgeProperty --> Vertex_TVertexProperty : contains
+Graph_TVertexProperty_TEdgeProperty --> Edge_TVertex_TEdgeProperty : contains
+
+IShortestPathAlgorithm_TVertexProperty_TEdgeProperty <|.. DijkstraShortestPathAlgorithm_TVertexProperty_TEdgeProperty
+DijkstraShortestPathAlgorithm_TVertexProperty_TEdgeProperty --> Graph_TVertexProperty_TEdgeProperty
+DijkstraShortestPathAlgorithm_TVertexProperty_TEdgeProperty --> ShortestPathResult_TVertexProperty
+
+RoutePlannerService --> IShortestPathAlgorithm_TVertexProperty_TEdgeProperty
+RoutePlannerService --> DeliveryRouteResult
+DeliveryScenarioBuilder --> Graph_TVertexProperty_TEdgeProperty
+DeliveryRouteConsoleView --> DeliveryRouteResult
+
+@enduml
