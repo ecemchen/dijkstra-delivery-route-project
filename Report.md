@@ -1,15 +1,23 @@
-# Report - Dijkstra Delivery Route Project
+# Report
+
+Course: C# Development SS2026 
+
+Student ID: [cc221049]
+
+BCC Group: [B]
+
+Name: [Ecem TASALI]
 
 ## 1. Project Goal
 
-The goal is to implement a meaningful use case of Dijkstra's algorithm using C# (.NET 10): a delivery route planner that computes the shortest route between locations on a weighted graph.
+The goal is to implement a use case of Dijkstra's algorithm using C# (.NET 10): a delivery route planner that computes the shortest route between locations on a weighted graph.
 
 ## 2. Technical Stack
 
 - Language: C#
 - Runtime: .NET 10 (`net10.0`)
 - Test Framework: xUnit
-- Diagram formats: Mermaid and PlantUML
+- Diagram formats: PlantUML
 
 ## 3. Architecture Overview
 
@@ -53,6 +61,18 @@ Generics make the graph and algorithm reusable for multiple domains beyond deliv
 - Scenario building and output formatting are separated from core logic.
 - Tests are isolated in a dedicated project.
 
+## Methodology
+
+The project was developed in layered milestones:
+
+1. Defined class-library architecture and class diagram first.
+2. Implemented a generic graph foundation (`DataStructureLibrary`).
+3. Implemented domain-specialized route models and Dijkstra logic in `RoutePlanner.Core`.
+4. Built a console presentation layer in `RoutePlanner.App`.
+5. Added xUnit tests and documentation assets.
+
+This sequence ensured design-first development and traceability between diagram and implementation.
+
 ## 5. Algorithm Design
 
 The implementation follows standard Dijkstra steps for non-negative edge weights:
@@ -67,22 +87,31 @@ The implementation follows standard Dijkstra steps for non-negative edge weights
 - Time complexity: approximately `O((V + E) log V)` with a priority queue.
 - Space complexity: `O(V)` for distance and predecessor maps (excluding graph storage).
 
-## 7. Requirement-by-Requirement Verification
+## Additional Features
 
-1. Proper file management using folders and class libraries: fulfilled.
-2. `Report.md`, `README.md`, and source files included: fulfilled.
-3. Usage of DataStructureLibrary/Graph developed in sample code (CRC_CSD-19): fulfilled via aligned generic graph architecture (`Graph`, `Vertex`, `Edge`, base property pattern).
-4. Usage of Inheritance, Polymorphism, Generics: fulfilled and demonstrated in code.
-5. No external algorithm libraries: fulfilled (algorithm implemented manually).
-6. GitHub Pages presentation with link: docs prepared under `docs/` and target link included.
+- PlantUML version of the class diagram is included.
+- A PNG diagram export is included for presentation/report usage.
+- Requirement-to-implementation mapping is explicitly documented in README and this report.
 
-## 8. GitHub and Pages
 
-- Repository: https://github.com/ecemchen/dijkstra-delivery-route-project
-- GitHub Pages target: https://ecemchen.github.io/dijkstra-delivery-route-project/
-
-## 9. Diagram Assets
+## 7. Diagram Assets
 
 - `docs/class-diagram.md` (Mermaid source)
 - `docs/class-diagram.puml` (PlantUML source)
 - `docs/assets/class-diagram.png` (rendered diagram for presentation)
+
+## Discussion/Conclusion
+
+The main challenge was balancing beginner-friendly clarity with clean OOP architecture.  
+This was solved by using one-class-per-file organization and explicit abstractions (`IShortestPathAlgorithm`) while preserving simple scenario setup and output.
+
+The project currently uses a directed graph sample for clarity and can be extended with undirected helpers and additional route datasets.
+
+## Work with
+ 
+Implementation and submission artifacts in this project are prepared as individual work.
+
+## Reference
+
+- Dijkstra algorithm overview: https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm
+
