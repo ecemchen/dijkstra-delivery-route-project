@@ -1,0 +1,12 @@
+/Users/ecemtasali/Workspace/SS2026/CRC-CD/Dijkstra/src/DataStructureLibrary/bin/Debug/net10.0/DataStructureLibrary.deps.json
+/Users/ecemtasali/Workspace/SS2026/CRC-CD/Dijkstra/src/DataStructureLibrary/bin/Debug/net10.0/DataStructureLibrary.dll
+/Users/ecemtasali/Workspace/SS2026/CRC-CD/Dijkstra/src/DataStructureLibrary/bin/Debug/net10.0/DataStructureLibrary.pdb
+/Users/ecemtasali/Workspace/SS2026/CRC-CD/Dijkstra/src/DataStructureLibrary/obj/Debug/net10.0/DataStructureLibrary.GeneratedMSBuildEditorConfig.editorconfig
+/Users/ecemtasali/Workspace/SS2026/CRC-CD/Dijkstra/src/DataStructureLibrary/obj/Debug/net10.0/DataStructureLibrary.AssemblyInfoInputs.cache
+/Users/ecemtasali/Workspace/SS2026/CRC-CD/Dijkstra/src/DataStructureLibrary/obj/Debug/net10.0/DataStructureLibrary.AssemblyInfo.cs
+/Users/ecemtasali/Workspace/SS2026/CRC-CD/Dijkstra/src/DataStructureLibrary/obj/Debug/net10.0/DataStructureLibrary.csproj.CoreCompileInputs.cache
+/Users/ecemtasali/Workspace/SS2026/CRC-CD/Dijkstra/src/DataStructureLibrary/obj/Debug/net10.0/DataStructureLibrary.sourcelink.json
+/Users/ecemtasali/Workspace/SS2026/CRC-CD/Dijkstra/src/DataStructureLibrary/obj/Debug/net10.0/DataStructureLibrary.dll
+/Users/ecemtasali/Workspace/SS2026/CRC-CD/Dijkstra/src/DataStructureLibrary/obj/Debug/net10.0/refint/DataStructureLibrary.dll
+/Users/ecemtasali/Workspace/SS2026/CRC-CD/Dijkstra/src/DataStructureLibrary/obj/Debug/net10.0/DataStructureLibrary.pdb
+/Users/ecemtasali/Workspace/SS2026/CRC-CD/Dijkstra/src/DataStructureLibrary/obj/Debug/net10.0/ref/DataStructureLibrary.dll

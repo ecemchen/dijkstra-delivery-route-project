@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DataStructureLibrary/DataStructureLibrary.csproj" />
+    <Project Path="src/RoutePlanner.App/RoutePlanner.App.csproj" />
+    <Project Path="src/RoutePlanner.Core/RoutePlanner.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RoutePlanner.Tests/RoutePlanner.Tests.csproj" />
+  </Folder>
+</Solution>
